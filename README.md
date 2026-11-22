@@ -1,6 +1,6 @@
 # ASJAD / DEV — Fully Dynamic Portfolio CMS (Fresh Build)
 
-A locally runnable Django portfolio CMS built around the approved **Option D — Premium Admin Dashboard** and an English-first, dark navy / cyan public website.
+A locally runnable Django portfolio CMS built around the approved **Premium Admin Dashboard** and an English-first, dark navy / cyan public website.
 
 **This is a new, isolated project.** Keep the previous `E:\asjad_portfolio` directory and its GitHub repository as a backup. Do not overwrite it.
 
@@ -47,7 +47,7 @@ If activation is blocked: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy B
 | Address | Feature |
 |---|---|
 | `http://127.0.0.1:8000/` | Public homepage |
-| `http://127.0.0.1:8000/studio/` | **Option D Dashboard** — requires staff login |
+| `http://127.0.0.1:8000/studio/` | **Dashboard** — requires staff login |
 | `http://127.0.0.1:8000/admin/` | Django model CRUD |
 | `http://127.0.0.1:8000/cv/` | ATS CV preview |
 | `http://127.0.0.1:8000/cv/photo/` | Photo CV preview |
