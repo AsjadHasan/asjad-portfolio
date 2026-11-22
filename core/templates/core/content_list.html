@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ heading }} | Asjad Hasan{% endblock %}
+{% block content %}
+<section class="section listing-section">
+ <div class="container">
+  <a class="back-link" href="{% url 'core:home' %}">← {{ ui.back_home|default:"Home" }}</a>
+  <p class="eyebrow">{{ ui.list_eyebrow|default:"LEARNING • BUILDING • EXPLORING" }}</p>
+  <h1 class="content-title">{{ heading }}</h1>
+  <p class="content-lead">{{ intro }}</p>
+  {% if kind == 'blog' or kind == 'coding' %}<form method="get" class="list-search" role="search"><label class="sr-only" for="content-search">{{ ui.search_label|default:"Search" }} {{ kind }}</label><input id="content-search" type="search" name="q" value="{{ search|default:'' }}" placeholder="{{ ui.search_placeholder|default:'Search by title or topic…' }}"><button class="button button-primary" type="submit">{{ ui.search_button|default:"Search" }}</button></form>{% endif %}
+  <div class="editorial-grid">
+   {% for item in items %}
+   <article class="editorial-card" data-reveal>
+     {% if item.cover_image %}<a href="{{ item.get_absolute_url }}"><img class="editorial-cover" src="{{ item.cover_image.url }}" alt="" loading="lazy"></a>{% endif %}
+     <div class="editorial-body">
+      <span class="editorial-type">{% if kind == 'blog' %}{{ item.get_category_display }}{% elif kind == 'coding' %}{{ item.language }} · {{ item.difficulty }}{% else %}{{ item.location|default:ui.travel_category }}{% endif %}</span>
+      <h2><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h2>
+      <p>{% if kind == 'coding' %}{{ item.problem|truncatewords:30 }}{% else %}{{ item.excerpt }}{% endif %}</p>
+      <a class="text-link" href="{{ item.get_absolute_url }}">{{ ui.read_story|default:"Read story" }} ↗</a>
+     </div>
+   </article>
+   {% empty %}<div class="empty-projects"><h2>{{ ui.empty_collection_title|default:"No published entries yet." }}</h2><p>{{ ui.empty_collection_description|default:"Create your first entry from Admin and publish it." }}</p></div>{% endfor %}
+  </div>
+  {% if items.has_other_pages %}
+  <nav class="pager" aria-label="Page navigation">
+    {% if items.has_previous %}<a href="?q={{ search|default:''|urlencode }}&amp;page={{ items.previous_page_number }}">← {{ ui.page_previous|default:"Previous" }}</a>{% endif %}
+    <span>{{ ui.page_label|default:"Page" }} {{ items.number }} {{ ui.page_of|default:"of" }} {{ items.paginator.num_pages }}</span>
+    {% if items.has_next %}<a href="?q={{ search|default:''|urlencode }}&amp;page={{ items.next_page_number }}">{{ ui.page_next|default:"Next" }} →</a>{% endif %}
+  </nav>{% endif %}
+ </div>
+</section>
+{% endblock %}

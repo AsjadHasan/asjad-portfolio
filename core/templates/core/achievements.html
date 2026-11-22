@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+{% block title %}Awards & Certificates | Asjad Hasan{% endblock %}
+{% block content %}
+<section class="section listing-section">
+ <div class="container">
+  <a class="back-link" href="{% url 'core:home' %}">← {{ ui.back_home|default:"Home" }}</a>
+  <p class="eyebrow">{{ ui.awards_eyebrow|default:"MILESTONES & LEARNING" }}</p>
+  <h1 class="content-title">{{ ui.awards_heading|default:"Awards & Certificates" }}</h1>
+  <p class="content-lead">{{ ui.awards_intro|default:"Recognitions, trainings and certificates along the journey." }}</p>
+  <div class="editorial-grid">
+   {% for item in achievements %}
+   <article class="editorial-card" data-reveal>
+    {% if item.image %}<img class="editorial-cover" src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+    <div class="editorial-body">
+      <span class="editorial-type">{{ item.get_kind_display }}{% if item.earned_on %} • {{ item.earned_on|date:'M Y' }}{% endif %}</span>
+      <h2>{{ item.title }}</h2>
+      <p class="issuer">{{ item.issuer }}</p>
+      <p>{{ item.description|truncatewords:45 }}</p>
+      <div class="achievement-links">
+       {% if item.verification_url %}<a class="text-link" target="_blank" rel="noopener noreferrer" href="{{ item.verification_url }}">{{ ui.verify_label|default:"Verify" }} ↗</a>{% endif %}
+       {% if item.document %}<a class="text-link" target="_blank" rel="noopener noreferrer" href="{{ item.document.url }}">{{ ui.view_pdf|default:"View PDF" }} ↗</a>{% endif %}
+      </div>
+    </div>
+   </article>
+   {% empty %}<div class="empty-projects"><h2>{{ ui.awards_empty|default:"No published achievements yet." }}</h2><p>{{ ui.awards_empty_body|default:"You can add awards and certificates from Admin." }}</p></div>{% endfor %}
+  </div>
+ </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+myenv/
+.pytest_cache/
+# Django local-only files
+*.sqlite3
+staticfiles/
+.env
+# OS / editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal admin-uploaded images and documents
+media/
+# Local backups
+backups/

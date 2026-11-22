@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ page.title }} | Asjad Hasan{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.summary|default:page.title }}{% endblock %}
+{% block content %}
+<section class="section content-page" aria-labelledby="page-title">
+ <div class="container reading-container">
+  <a class="back-link" href="{% url 'core:home' %}">← {{ ui.back_home|default:"Back to home" }}</a>
+  <p class="eyebrow">{{ ui.custom_page_eyebrow|default:"THE DIGITAL SPACE / CUSTOM PAGE" }}</p>
+  <h1 id="page-title" class="content-title">{{ page.title }}</h1>
+  {% if page.summary %}<p class="content-lead">{{ page.summary }}</p>{% endif %}
+  {% if page.cover_image %}<img class="page-cover" src="{{ page.cover_image.url }}" alt="{{ page.title }} cover" loading="lazy">{% endif %}
+  <div class="page-blocks page-layout-{{ page.layout }}">
+   {% for block in blocks %}
+    {% if block.block_type == 'heading' %}<h2 class="page-block-heading" data-reveal>{{ block.title|default:block.content }}</h2>
+    {% elif block.block_type == 'text' %}<div class="readable-copy" data-reveal>{% if block.title %}<h3>{{ block.title }}</h3>{% endif %}{{ block.content|linebreaks }}</div>
+    {% elif block.block_type == 'image' %}{% if block.image or block.media_asset %}<figure class="content-image" data-reveal>{% if block.image %}<img src="{{ block.image.url }}" alt="{{ block.image_alt|default:block.title }}" loading="lazy">{% else %}<img src="{{ block.media_asset.image.url }}" alt="{{ block.media_asset.alt_text }}" loading="lazy">{% endif %}{% if block.title %}<figcaption>{{ block.title }}</figcaption>{% elif block.media_asset.caption %}<figcaption>{{ block.media_asset.caption }}</figcaption>{% endif %}</figure>{% endif %}
+    {% elif block.block_type == 'quote' %}<blockquote class="editor-quote" data-reveal>{{ block.content|linebreaksbr }}</blockquote>
+    {% elif block.block_type == 'code' %}<div class="code-frame" data-reveal><div class="code-label">{{ block.title|default:block.language }}</div><pre><code>{{ block.content }}</code></pre></div>
+    {% elif block.block_type == 'link' %}{% if block.link_url %}<p data-reveal><a class="button button-primary" href="{{ block.link_url }}" target="_blank" rel="noopener noreferrer">{{ block.link_text|default:block.title|default:ui.open_link }} ↗</a></p>{% endif %}
+    {% elif block.block_type == 'divider' %}<hr class="editor-divider">
+    {% endif %}
+   {% empty %}<p class="content-lead">{{ ui.empty_page|default:"This page has no published blocks yet." }}</p>{% endfor %}
+  </div>
+ </div>
+</section>
+{% endblock %}

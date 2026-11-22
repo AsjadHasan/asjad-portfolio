@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ project.title }} | Asjad Hasan{% endblock %}
+{% block content %}
+<section class="section detail-hero">
+  <div class="container detail-container">
+    <a class="back-link" href="{% url 'core:home' %}#projects">← {{ ui.back_projects|default:"Back to projects" }}</a>
+    <p class="eyebrow"><span class="section-index">{{ ui.project_label|default:"PROJECT" }} /</span> {{ project.get_category_display|upper }}</p>
+    <h1 class="detail-title">{{ project.title }}</h1>
+    <p class="detail-summary">{{ project.summary }}</p>
+    <div class="chip-list detail-chips">{% for tech in project.technology_list %}<span>{{ tech }}</span>{% endfor %}</div>
+    <div class="detail-cta">{% if project.github_url %}<a class="button button-primary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">{{ ui.view_code|default:"View code on GitHub" }} ↗</a>{% endif %}{% if project.demo_url %}<a class="button button-outline" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">{{ ui.live_demo|default:"Live demo" }} ↗</a>{% endif %}</div>
+    <div class="detail-visual project-art project-art-{{ project.category }}">{% if project.cover_image %}<img class="project-cover" src="{{ project.cover_image.url }}" alt="{{ project.title }} screenshot" loading="lazy">{% endif %}<div class="project-art-grid"></div><span class="project-art-symbol" aria-hidden="true">{% if project.category == 'support' %}⌘{% elif project.category == 'python' %}{ }{% elif project.category == 'web' %}&lt;/&gt;{% else %}▦{% endif %}</span><span class="project-art-small">{{ ui.case_study|default:"CASE STUDY" }} / {{ project.get_category_display|upper }}</span></div>
+    <div class="detail-content-grid"><div><p class="eyebrow">{{ ui.project_overview_eyebrow|default:"THE OVERVIEW" }}</p><h2>{{ ui.about_project|default:"About this project" }}</h2><div class="detail-prose">{{ project.description|linebreaks }}</div></div><aside class="detail-sidebar"><p class="eyebrow">{{ ui.at_a_glance|default:"AT A GLANCE" }}</p><dl><div><dt>{{ ui.category_label|default:"Category" }}</dt><dd>{{ project.get_category_display }}</dd></div><div><dt>{{ ui.tools_label|default:"Tools & technology" }}</dt><dd>{{ project.technologies }}</dd></div></dl>{% if project.feature_list %}<h3>{{ ui.key_features|default:"Key features" }}</h3><ul>{% for feature in project.feature_list %}<li>{{ feature }}</li>{% endfor %}</ul>{% endif %}</aside></div>
+    <div class="detail-footer"><a href="{% url 'core:home' %}#projects" class="text-link">← {{ ui.all_projects|default:"All projects" }}</a><a href="{% url 'core:home' %}#contact" class="text-link">{{ ui.connect_link|default:"Let us connect" }} ↗</a></div>
+  </div>
+</section>
+{% endblock %}

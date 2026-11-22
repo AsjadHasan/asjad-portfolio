@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ item.title }} | Asjad Hasan{% endblock %}
+{% block content %}
+<section class="section content-page">
+ <div class="container reading-container">
+  <a href="{% url back_url_name %}" class="back-link">← {{ ui.back_collection|default:"Back to collection" }}</a>
+  <p class="eyebrow">{% if kind == 'blog' %}{{ item.get_category_display }}{% elif kind == 'coding' %}{{ item.language }} • {{ item.difficulty }}{% else %}{{ ui.travel_label|default:"LIFE & TRAVEL" }}{% endif %}</p>
+  <h1 class="content-title">{{ item.title }}</h1>
+  <p class="content-meta">{% if kind == 'blog' %}{{ item.published_on|date:'F j, Y' }}{% elif kind == 'coding' %}{{ item.solved_on|date:'F j, Y' }}{% else %}{{ item.location }}{% if item.visited_on %} · {{ item.visited_on|date:'F j, Y' }}{% endif %}{% endif %}</p>
+  {% if kind == 'blog' %}
+   <p class="content-lead">{{ item.excerpt }}</p>
+   {% if item.cover_image %}<img class="page-cover" src="{{ item.cover_image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+   <div class="readable-copy">{{ item.body|linebreaks }}</div>
+   {% if item.tags %}<p class="tag-caption">{{ ui.tags_label|default:"Tags" }}: {{ item.tags }}</p>{% endif %}
+  {% elif kind == 'coding' %}
+   <h2 class="page-block-heading">{{ ui.problem_heading|default:"Problem" }}</h2><div class="readable-copy">{{ item.problem|linebreaks }}</div>
+   <h2 class="page-block-heading">{{ ui.solution_heading|default:"Solution" }}</h2><div class="code-frame"><div class="code-label">{{ item.language }}</div><pre><code>{{ item.solution_code }}</code></pre></div>
+   {% if item.explanation %}<h2 class="page-block-heading">{{ ui.explanation_heading|default:"Explanation" }}</h2><div class="readable-copy">{{ item.explanation|linebreaks }}</div>{% endif %}
+   {% if item.topics %}<p class="tag-caption">{{ ui.topics_label|default:"Topics" }}: {{ item.topics }}</p>{% endif %}
+   {% if item.github_url %}<a class="button button-outline" target="_blank" rel="noopener noreferrer" href="{{ item.github_url }}">{{ ui.view_code|default:"See code on GitHub" }} ↗</a>{% endif %}
+  {% else %}
+   <p class="content-lead">{{ item.excerpt }}</p>
+   {% if item.cover_image %}<img class="page-cover" src="{{ item.cover_image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+   <div class="readable-copy">{{ item.story|linebreaks }}</div>
+   {% if item.photos.all %}<div class="travel-gallery">{% for photo in item.photos.all %}<figure><img src="{{ photo.image.url }}" alt="{{ photo.caption|default:item.title }}" loading="lazy">{% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
+  {% endif %}
+ </div>
+</section>
+{% endblock %}
