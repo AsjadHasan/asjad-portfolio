@@ -847,3 +847,10 @@ body {
         max-width: 100%;
     }
 }
+/* Display full achievement images without cropping */
+.listing-section .editorial-card .editorial-cover {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+}
